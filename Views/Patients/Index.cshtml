@@ -1,0 +1,85 @@
+@model PatientListViewModel
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Patient intake</span>
+        <h1 class="h2 mb-1">Register patients</h1>
+        <p class="text-secondary mb-0">Browse registered patients and add new ones to the clinic.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Register patient</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="card app-card stat-card">
+            <div class="card-body">
+                <div class="stat-label">Registered patients</div>
+                <div class="stat-value">@Model.TotalCount</div>
+                <div class="stat-meta">All-time registrations</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card app-card stat-card">
+            <div class="card-body">
+                <div class="stat-label">New this month</div>
+                <div class="stat-value">@Model.RegisteredThisMonth</div>
+                <div class="stat-meta">Patients added recently</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card app-card">
+    @if (Model.Patients.Count == 0)
+    {
+        <div class="card-body empty-state">
+            <p class="mb-1 fw-semibold">No patients yet</p>
+            <p class="text-secondary mb-3">Register your first patient to begin booking appointments.</p>
+            <a class="btn btn-primary" asp-action="Create">Register patient</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle app-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Age / gender</th>
+                        <th>Contact</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var patient in Model.Patients)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="avatar">@patient.Initials</span>
+                                    <div>
+                                        <div class="fw-semibold">@patient.FullName</div>
+                                        <div class="text-secondary small">@patient.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>@patient.Age years</div>
+                                <div class="text-secondary small">@patient.Gender</div>
+                            </td>
+                            <td class="text-secondary">@patient.Phone</td>
+                            <td>
+                                <div>@patient.RegisteredAt.ToString("MMM d, yyyy")</div>
+                                <div class="text-secondary small">@patient.RegisteredAt.ToString("h:mm tt")</div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

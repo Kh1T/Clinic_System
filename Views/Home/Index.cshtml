@@ -1,8 +1,132 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="dashboard-hero mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+            <span class="eyebrow text-white-50">Clinic overview</span>
+            <h1 class="display-6 fw-semibold mb-2">Good day, care team.</h1>
+            <p class="mb-0 text-white-50">Manage your doctors, register patients, and keep every appointment on track.</p>
+        </div>
+        <a class="btn btn-light btn-lg" asp-controller="Appointments" asp-action="Schedule">Schedule appointment</a>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card app-card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Doctors</div>
+                <div class="stat-value">@Model.DoctorCount</div>
+                <div class="stat-meta">@Model.ActiveDoctorCount active</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card app-card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Registered patients</div>
+                <div class="stat-value">@Model.PatientCount</div>
+                <div class="stat-meta">All-time registrations</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card app-card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Today's appointments</div>
+                <div class="stat-value">@Model.TodayAppointmentCount</div>
+                <div class="stat-meta">Across all doctors</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card app-card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Scheduled</div>
+                <div class="stat-value">@Model.ScheduledAppointmentCount</div>
+                <div class="stat-meta">Awaiting completion</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="card app-card h-100">
+            <div class="card-header app-card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="h5 mb-1">Upcoming appointments</h2>
+                    <p class="text-secondary small mb-0">The next scheduled visits in the clinic.</p>
+                </div>
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Appointments" asp-action="Records">View records</a>
+            </div>
+            @if (Model.UpcomingAppointments.Count == 0)
+            {
+                <div class="card-body empty-state">
+                    <p class="mb-1 fw-semibold">No upcoming appointments</p>
+                    <p class="text-secondary mb-0">Schedule a visit to see it listed here.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle app-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>When</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var appointment in Model.UpcomingAppointments)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="avatar avatar-sm">@appointment.PatientInitials</span>
+                                            <span class="fw-semibold">@appointment.PatientName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>@appointment.DoctorName</div>
+                                        <div class="text-secondary small">@appointment.Specialization</div>
+                                    </td>
+                                    <td>
+                                        <div>@appointment.ScheduledAt.ToString("MMM d")</div>
+                                        <div class="text-secondary small">@appointment.ScheduledAt.ToString("h:mm tt")</div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card app-card h-100">
+            <div class="card-header app-card-header">
+                <h2 class="h5 mb-1">Quick actions</h2>
+                <p class="text-secondary small mb-0">Jump straight into common front-desk tasks.</p>
+            </div>
+            <div class="card-body d-grid gap-3">
+                <a class="quick-action" asp-controller="Doctors" asp-action="Create">
+                    <span class="quick-action-title">Add a doctor</span>
+                    <span class="quick-action-text">Add a specialist to the care team.</span>
+                </a>
+                <a class="quick-action" asp-controller="Patients" asp-action="Create">
+                    <span class="quick-action-title">Register a patient</span>
+                    <span class="quick-action-text">Create a new patient record.</span>
+                </a>
+                <a class="quick-action" asp-controller="Appointments" asp-action="Schedule">
+                    <span class="quick-action-title">Schedule an appointment</span>
+                    <span class="quick-action-text">Book a patient with an available doctor.</span>
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
