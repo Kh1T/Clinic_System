@@ -1,0 +1,133 @@
+@model AppointmentRecordsViewModel
+@{
+    ViewData["Title"] = "Appointment records";
+}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Appointments</span>
+        <h1 class="h2 mb-1">Appointment records</h1>
+        <p class="text-secondary mb-0">Review scheduled visits and past appointment activity.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Schedule">Schedule appointment</a>
+</div>
+
+<div class="card app-card mb-4">
+    <div class="card-body">
+        <form asp-action="Records" method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label asp-for="Search" class="form-label"></label>
+                <input asp-for="Search" class="form-control" placeholder="Search by patient or doctor" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" asp-items="Model.StatusOptions" class="form-select"></select>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+                <a class="btn btn-light" asp-action="Records">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="card app-card stat-card">
+            <div class="card-body">
+                <div class="stat-label">Results</div>
+                <div class="stat-value">@Model.TotalCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card app-card stat-card">
+            <div class="card-body">
+                <div class="stat-label">Scheduled</div>
+                <div class="stat-value text-primary">@Model.ScheduledCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card app-card stat-card">
+            <div class="card-body">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value text-success">@Model.CompletedCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card app-card">
+    @if (Model.Appointments.Count == 0)
+    {
+        <div class="card-body empty-state">
+            <p class="mb-1 fw-semibold">No appointments match these filters</p>
+            <p class="text-secondary mb-3">Try a different search, status, or date.</p>
+            <a class="btn btn-outline-primary" asp-action="Records">Clear filters</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle app-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date &amp; time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model.Appointments)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar avatar-sm">@appointment.PatientInitials</span>
+                                    <span class="fw-semibold">@appointment.PatientName</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div>@appointment.DoctorName</div>
+                                <div class="text-secondary small">@appointment.Specialization</div>
+                            </td>
+                            <td>
+                                <div>@appointment.ScheduledAt.ToString("MMM d, yyyy")</div>
+                                <div class="text-secondary small">@appointment.ScheduledAt.ToString("h:mm tt")</div>
+                            </td>
+                            <td>@appointment.Reason</td>
+                            <td>
+                                <span class="badge rounded-pill @appointment.StatusBadgeClass">@appointment.Status</span>
+                            </td>
+                            <td class="text-end">
+                                @if (appointment.Status == "Scheduled")
+                                {
+                                    <div class="d-inline-flex gap-2">
+                                        <form asp-action="UpdateStatus" asp-route-id="@appointment.Id" method="post" class="d-inline">
+                                            <button type="submit" name="status" value="Completed" class="btn btn-sm btn-outline-success">Complete</button>
+                                        </form>
+                                        <form asp-action="UpdateStatus" asp-route-id="@appointment.Id" method="post" class="d-inline">
+                                            <button type="submit" name="status" value="Cancelled" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary small">Closed</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

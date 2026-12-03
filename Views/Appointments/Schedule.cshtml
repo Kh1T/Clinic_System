@@ -1,0 +1,87 @@
+@model ScheduleAppointmentViewModel
+@{
+    ViewData["Title"] = "Schedule appointment";
+}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Appointments</span>
+        <h1 class="h2 mb-1">Schedule an appointment</h1>
+        <p class="text-secondary mb-0">Match a registered patient with an available doctor.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Records">View records</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-8">
+        <form asp-action="Schedule" method="post" class="card app-card app-form-card">
+            <div class="card-body p-4 p-lg-5">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="PatientId" class="form-label"></label>
+                        <select asp-for="PatientId" asp-items="Model.PatientOptions" class="form-select">
+                            <option value="">Select patient</option>
+                        </select>
+                        <span asp-validation-for="PatientId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DoctorId" class="form-label"></label>
+                        <select asp-for="DoctorId" asp-items="Model.DoctorOptions" class="form-select">
+                            <option value="">Select doctor</option>
+                        </select>
+                        <span asp-validation-for="DoctorId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ScheduledAt" class="form-label"></label>
+                        <input asp-for="ScheduledAt" class="form-control" type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}" />
+                        <span asp-validation-for="ScheduledAt" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Reason" class="form-label"></label>
+                        <input asp-for="Reason" class="form-control" placeholder="e.g. Annual physical, follow-up, vaccination" />
+                        <span asp-validation-for="Reason" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Notes" class="form-label"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="3"
+                                  placeholder="Optional details for the care team"></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Schedule appointment</button>
+                    <a class="btn btn-light" asp-action="Records">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-xl-4">
+        <div class="card app-card mb-4">
+            <div class="card-header app-card-header">
+                <h2 class="h5 mb-1">Before you schedule</h2>
+                <p class="text-secondary small mb-0">A quick front-desk checklist.</p>
+            </div>
+            <div class="card-body">
+                <ul class="check-list mb-0">
+                    <li>Confirm the patient is already registered.</li>
+                    <li>Choose a doctor who is marked active.</li>
+                    <li>Pick a time the clinic is open.</li>
+                    <li>Add notes for any special requests.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card app-card">
+            <div class="card-body">
+                <h2 class="h6 mb-2">New patient?</h2>
+                <p class="text-secondary small mb-3">Register the patient first so their visit can be booked.</p>
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Patients" asp-action="Create">Register patient</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
