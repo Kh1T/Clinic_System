@@ -1,4 +1,4 @@
-namespace Clinic_System.ViewModels;
+namespace Clinic_System.Models.ViewModels;
 
 public class DashboardViewModel
 {

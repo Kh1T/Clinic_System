@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace Clinic_System.ViewModels;
+namespace Clinic_System.Models.ViewModels;
 
 public class ScheduleAppointmentViewModel
 {
@@ -56,7 +56,7 @@ public class AppointmentRecordItemViewModel
         "Scheduled" => "text-bg-primary",
         "Completed" => "text-bg-success",
         "Cancelled" => "text-bg-secondary",
-        "No-show" => "text-bg-danger",
+        "No-Show" => "text-bg-danger",
         _ => "text-bg-light"
     };
 
@@ -81,7 +81,7 @@ public class AppointmentRecordsViewModel
 
     public string Status { get; init; } = "all";
 
-    public DateTime? Date { get; init; }
+    public DateOnly? Date { get; init; }
 
     public IReadOnlyList<AppointmentRecordItemViewModel> Appointments { get; init; } = [];
 

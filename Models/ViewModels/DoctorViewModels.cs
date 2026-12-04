@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Clinic_System.ViewModels;
+namespace Clinic_System.Models.ViewModels;
 
 public class DoctorListItemViewModel
 {
@@ -51,18 +51,24 @@ public class DoctorFormViewModel
     [Display(Name = "Full name")]
     public string FullName { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Select a gender.")]
+    [StringLength(10)]
+    [Display(Name = "Gender")]
+    public string Gender { get; set; } = string.Empty;
+
     [Required(ErrorMessage = "Enter a specialization.")]
     [StringLength(100)]
     [Display(Name = "Specialization")]
     public string Specialization { get; set; } = string.Empty;
 
     [EmailAddress(ErrorMessage = "Enter a valid email address.")]
-    [StringLength(200)]
+    [StringLength(100)]
     [Display(Name = "Email")]
     public string? Email { get; set; }
 
+    [Required(ErrorMessage = "Enter a phone number.")]
     [Phone(ErrorMessage = "Enter a valid phone number.")]
-    [StringLength(30)]
+    [StringLength(20)]
     [Display(Name = "Phone")]
-    public string? Phone { get; set; }
+    public string Phone { get; set; } = string.Empty;
 }

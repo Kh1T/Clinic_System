@@ -8,6 +8,14 @@ ASP.NET Core MVC application for managing clinic doctors, patients, and appointm
 
 ## Getting Started
 
+Create your local environment file and set the database credentials:
+
+```bash
+cp .env.example .env
+```
+
+Then restore, build, and run:
+
 ```bash
 dotnet restore
 dotnet build --no-restore

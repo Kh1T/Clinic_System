@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Clinic_System.ViewModels;
+namespace Clinic_System.Models.ViewModels;
 
 public class PatientListItemViewModel
 {
@@ -69,20 +69,21 @@ public class PatientFormViewModel
     [Required(ErrorMessage = "Select a date of birth.")]
     [DataType(DataType.Date)]
     [Display(Name = "Date of birth")]
-    public DateTime? DateOfBirth { get; set; }
+    public DateOnly? DateOfBirth { get; set; }
 
     [Required(ErrorMessage = "Select a gender.")]
-    [StringLength(30)]
+    [StringLength(10)]
     [Display(Name = "Gender")]
     public string Gender { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Enter a phone number.")]
     [Phone(ErrorMessage = "Enter a valid phone number.")]
-    [StringLength(30)]
+    [StringLength(20)]
     [Display(Name = "Phone")]
-    public string? Phone { get; set; }
+    public string Phone { get; set; } = string.Empty;
 
     [EmailAddress(ErrorMessage = "Enter a valid email address.")]
-    [StringLength(200)]
+    [StringLength(100)]
     [Display(Name = "Email")]
     public string? Email { get; set; }
 
