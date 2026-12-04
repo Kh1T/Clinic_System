@@ -68,3 +68,4 @@ appsettings.*.local.json
 appsettings.Local.json
 .env
 .env.*
+!.env.example
